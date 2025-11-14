@@ -1,0 +1,2 @@
+[alias]
+basic = "run --bin basic --"

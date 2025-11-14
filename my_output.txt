@@ -1,0 +1,33 @@
+warning: field `verbose` is never read
+  --> src/main.rs:11:5
+   |
+9  | struct Opt {
+   |        --- field in this struct
+10 |     #[structopt(short, long, parse(from_occurrences))]
+11 |     verbose: u8,
+   |     ^^^^^^^
+   |
+   = note: `Opt` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+================================================
+Test case 1: Basic Features
+------------------------------------------------
+input.sh: line 6: target/debug/curl: No such file or directory
+================================================
+Test case 2: The URL contains an invalid IP address
+------------------------------------------------
+input.sh: line 10: target/debug/curl: No such file or directory
+================================================
+Test case 3: The host address cannot be resolved (or the network is offline)
+------------------------------------------------
+input.sh: line 14: target/debug/curl: No such file or directory
+================================================
+Test case 4: Supporting the POST Method
+------------------------------------------------
+input.sh: line 18: target/debug/curl: No such file or directory
+================================================
+Test case 5: Sending JSON Formatted Data to a REST API Server
+------------------------------------------------
+input.sh: line 22: target/debug/curl: No such file or directory
+================================================
